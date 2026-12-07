@@ -1,0 +1,16 @@
+# 训练产物：检查点很大（25M 参数约 300MB/个），不进版本库
+runs/
+*.pt
+
+# 数据集：可由 prepare_data.py 重新生成
+data/
+*.bin
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 临时文件
+*.log
+.tmp/

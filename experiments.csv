@@ -1,0 +1,11 @@
+run,date,model,params_M,batch,block,grad_accum,grad_ckpt,lr,tokens_seen_M,tokens_per_sec,val_loss,peak_vram_gb,notes
+tiny_v1,2026-12-05,tiny,13.89,32,256,2,false,1e-3,81.9,182000,1.7767,1.78,51M data / no separator
+tiny_v2_eot,2026-12-05,tiny,13.89,32,256,2,false,1e-3,81.9,182000,1.7772,1.78,51M data / <|endoftext|>
+small_25m,2026-12-05,small,29.55,16,256,4,false,8e-4,81.9,90000,1.7082,1.58,51M data / capacity x2.1
+small_25m_bigdata,2026-12-06,small,29.55,16,256,4,false,8e-4,163.8,95000,1.6035,1.71,115M data / 10000 steps
+small_25m_lr16,2026-12-06,small,29.55,16,256,4,false,1.6e-3,163.8,85000,1.5877,1.58,115M data / tuned lr
+lr_0.0004,2026-12-06,small,29.55,16,256,4,false,4e-4,24.6,98000,2.1860,1.58,sweep 1500 steps
+lr_0.0008,2026-12-06,small,29.55,16,256,4,false,8e-4,24.6,98000,2.0463,1.58,sweep 1500 steps
+lr_0.0016,2026-12-06,small,29.55,16,256,4,false,1.6e-3,24.6,98000,1.9980,1.58,sweep 1500 steps / best
+lr_0.0032,2026-12-06,small,29.55,16,256,4,false,3.2e-3,24.6,98000,2.0224,1.58,sweep 1500 steps
+lr_0.0064,2026-12-06,small,29.55,16,256,4,false,6.4e-3,24.6,98000,3.6291,1.58,sweep 1500 steps / diverged

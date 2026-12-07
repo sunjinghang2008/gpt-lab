@@ -1,0 +1,29 @@
+{
+  "model": {
+    "vocab_size": 256,
+    "block_size": 64,
+    "n_layer": 2,
+    "n_head": 2,
+    "n_embd": 64,
+    "dropout": 0.0,
+    "bias": true,
+    "tie_weights": true,
+    "grad_checkpoint": false
+  },
+  "train": {
+    "batch_size": 8,
+    "grad_accum": 1,
+    "max_steps": 20,
+    "lr": 0.001,
+    "min_lr": 0.0001,
+    "warmup_steps": 2,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "dtype": "float32",
+    "eval_interval": 10,
+    "eval_iters": 2,
+    "log_interval": 1,
+    "gpu_peak_tflops": 0.0
+  }
+}
+
