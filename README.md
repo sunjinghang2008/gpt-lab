@@ -1,8 +1,51 @@
 # gpt-lab
 
-从零训练一个 GPT 的最小工作台，为 **RTX 5060 Laptop (8GB, sm_120)** 调好。
+在一台 **8 GB 显存的笔记本**（RTX 5060 Laptop）上，从零训练 GPT，把它当实验台，再把同一套方法迁移到文风模仿。
 
-目标不是产出可用的模型，而是让你能把 30 天计划里的每个实验跑起来、每个数记下来。
+### 做了什么
+
+1. **从零实现 GPT**（约 700 行，不依赖 Trainer / Accelerate），跑四组单变量对照实验，回答「什么真正影响效果」
+2. **文风模仿**：在 Qwen3-1.7B 上做 LoRA，用 61 万字语料学习余秋雨的散文笔法
+
+### 三个结论
+
+| 改动 | 效果 |
+|---|---|
+| 数据 51M → 115M token | BPC **−6.2%**（最大杠杆） |
+| 容量 13.9M → 29.5M 参数 | BPC −3.1% |
+| 学习率 8e-4 → 1.6e-3 | BPC −1.4% |
+| 加 `<\|endoftext\|>` | BPC **+2.0%**（变差），但生成跑偏率 10/16 → **0/16** |
+
+最终模型 BPC **0.6056**（比最初基线好 8.6%）；文风模型 eval loss **3.6069**，20-gram 重合率 0%（在学风格，不是背原文）。
+
+> 评测用 **BPC（bits per character）** 而非 loss：五个模型用了三个 tokenizer，loss 不可比。
+
+### 快速开始
+
+```powershell
+git clone https://github.com/sunjinghang2008/gpt-lab
+cd gpt-lab
+python -m venv .venv && .\.venv\Scripts\Activate.ps1
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+pip install numpy matplotlib tokenizers datasets
+
+python check_env.py                     # 环境体检
+python train.py --smoke                 # 30 秒验证代码
+python prepare_data.py --dataset tinystories --max-mb 200
+python train.py --config configs/tiny.json --data-dir data/tinystories_bpe
+```
+
+### 仓库结构
+
+| 目录 | 内容 |
+|---|---|
+| `model.py` `train.py` `prepare_data.py` `sample.py` | GPT 实现与训练循环 |
+| `tools/` | BPC 评测、行为探针、显存估算 |
+| `style/` | 文风 LoRA 全流水线（清洗 → 造对 → 训练 → 生成 → 查重） |
+| `configs/` | 0.1M 到 124M 参数的五档配置 |
+| `docs/` | 实验报告（Word）+ 对比图 |
+
+**不适合谁**：想要「开箱即用的聊天模型」的人——这里的模型只会写简单的英文童谣。这是教学与实验仓库，不是产品。
 
 ---
 
