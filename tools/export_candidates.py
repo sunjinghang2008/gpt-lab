@@ -20,6 +20,7 @@ def main():
     ap.add_argument("--ckpt",required=True)
     ap.add_argument("--data-dir",required=True)
     ap.add_argument("--target",action="append",default=[])
+    ap.add_argument("--tasks-file",help="JSON task list; exports prefixes without giving future text to the model")
     ap.add_argument("--seed",type=int,default=2026)
     ap.add_argument("--samples",type=int,default=6)
     ap.add_argument("--new-tokens",type=int,default=10)
@@ -36,7 +37,7 @@ def main():
     data=Path(args.data_dir)
     meta=json.loads((data/"meta.json").read_text(encoding="utf-8-sig"))
     encode,decode=build_tokenizer(data,meta)
-    targets=args.target or ["the little fox went home"]
+    targets=args.target or ([t['target'] for t in json.loads(Path(args.tasks_file).read_text(encoding='utf-8'))] if args.tasks_file else ["the little fox went home"])
     prefixes=sorted({t[:i] for t in targets for i in range(len(t))})
     bank={}
     for prefix in prefixes:
