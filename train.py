@@ -19,6 +19,8 @@ import json
 import math
 import os
 import time
+import hashlib
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -137,13 +139,28 @@ def main() -> None:
     model_cfg = GPTConfig(**mcfg)
     model = GPT(model_cfg).to(device)
 
-    run_name = args.run_name or time.strftime("%Y%m%d_%H%M%S")
+    run_name = args.run_name or str(time.time_ns())
     run_dir = Path(args.out_dir) / run_name
+    if run_dir.exists() and any(run_dir.iterdir()) and not args.resume:
+        raise SystemExit(f"Run already exists: {run_dir}; choose a new name or --resume")
     run_dir.mkdir(parents=True, exist_ok=True)
 
     train_cfg = dict(tcfg)
     train_cfg["device"] = device
     train_cfg["torch"] = torch.__version__
+    train_cfg["seed"] = args.seed
+    train_cfg["source_sha256"] = {p: hashlib.sha256((Path(__file__).parent/p).read_bytes()).hexdigest()
+                                  for p in ("train.py", "model.py")}
+    try:
+        train_cfg["git_sha"] = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
+    except (OSError, subprocess.CalledProcessError):
+        train_cfg["git_sha"] = "unknown"
+    if not args.smoke:
+        train_cfg["meta_sha256"] = hashlib.sha256((Path(args.data_dir)/"meta.json").read_bytes()).hexdigest()
+        tokpath = Path(args.data_dir)/"tokenizer.json"
+        if tokpath.exists():
+            train_cfg["tokenizer_sha256"] = hashlib.sha256(tokpath.read_bytes()).hexdigest()
     (run_dir / "config.json").write_text(
         json.dumps({"model": model_cfg.to_dict(), "train": train_cfg, "meta": meta},
                    indent=2, ensure_ascii=False),

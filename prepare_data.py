@@ -111,6 +111,22 @@ def encode_bpe(docs: list[str], vocab_size: int, out_dir: Path, sep: str | None)
     return ids, meta
 
 
+def split_documents(docs, fraction, seed=2026):
+    """Split before tokenizer fitting; preserve whole documents when available."""
+    if not 0 < fraction < 1:
+        raise ValueError("val-fraction must be between zero and one")
+    if len(docs) < 2:
+        text = docs[0]
+        cut = int(len(text)*(1-fraction))
+        if cut < 1 or cut >= len(text):
+            raise ValueError("Input too short to split")
+        return [text[:cut]], [text[cut:]]
+    order = np.random.default_rng(seed).permutation(len(docs))
+    nval = max(1, min(len(docs)-1, int(len(docs)*fraction)))
+    held = set(order[:nval].tolist())
+    return [d for i,d in enumerate(docs) if i not in held], [d for i,d in enumerate(docs) if i in held]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", type=str, default=None, help="tinystories")
@@ -122,6 +138,7 @@ def main() -> None:
                     help="document separator, e.g. '<|endoftext|>' (bpe only)")
     ap.add_argument("--out-dir", type=str, default=None)
     ap.add_argument("--val-fraction", type=float, default=0.01)
+    ap.add_argument("--split-seed", type=int, default=2026)
     args = ap.parse_args()
 
     if not args.dataset and not args.input:
@@ -136,10 +153,22 @@ def main() -> None:
     if args.tokenizer == "char":
         ids, meta = encode_char(docs, args.sep)
     else:
-        ids, meta = encode_bpe(docs, args.vocab_size, out_dir, args.sep)
+        from tokenizers import Tokenizer
+        train_docs, val_docs = split_documents(docs, args.val_fraction, args.split_seed)
+        train_ids, meta = encode_bpe(train_docs, args.vocab_size, out_dir, args.sep)
+        tok = Tokenizer.from_file(str(out_dir/"tokenizer.json"))
+        sep = args.sep or "\n\n"
+        val_ids = np.asarray(tok.encode(sep.join(val_docs)).ids, dtype=np.uint16)
+        import hashlib
+        meta.update(tokenizer_fit_scope="train_documents_only", split_seed=args.split_seed,
+                    train_documents=len(train_docs), val_documents=len(val_docs),
+                    train_text_sha256=hashlib.sha256(sep.join(train_docs).encode()).hexdigest(),
+                    val_text_sha256=hashlib.sha256(sep.join(val_docs).encode()).hexdigest())
 
-    n_val = max(1, int(len(ids) * args.val_fraction))
-    train_ids, val_ids = ids[:-n_val], ids[-n_val:]
+    if args.tokenizer == "char":
+        n_val = max(1, int(len(ids) * args.val_fraction))
+        train_ids, val_ids = ids[:-n_val], ids[-n_val:]
+        meta["tokenizer_fit_scope"] = "legacy_char_vocabulary_all_text"
     train_ids.tofile(out_dir / "train.bin")
     val_ids.tofile(out_dir / "val.bin")
 
