@@ -1,0 +1,129 @@
+{
+  "model_config": {
+    "vocab_size": 8192,
+    "block_size": 256,
+    "n_layer": 8,
+    "n_head": 8,
+    "n_embd": 512,
+    "dropout": 0.0,
+    "bias": true,
+    "tie_weights": true,
+    "grad_checkpoint": false
+  },
+  "checkpoint_sha256": "a1b4c79e230e72c756bdfd796c196c99fb1c74cd41086571c2f282b01efcea11",
+  "tokenizer_sha256": "78ebbf9cfb2a55d5fdf1b6f5c002dafcb65f99c4a804f381947c77bad77c2388",
+  "seed": 2026,
+  "samples": 6,
+  "new_tokens": 10,
+  "context_policy": "prefix only; empty prefix uses Once upon a time",
+  "targets": [
+    "the little fox went home"
+  ],
+  "suggestions": {
+    "": [
+      " mommy "
+    ],
+    "t": [
+      " around ",
+      " know ",
+      " hear "
+    ],
+    "th": [
+      " is "
+    ],
+    "the": [
+      " other ",
+      " park.",
+      " animals "
+    ],
+    "the ": [],
+    "the l": [
+      "udder ",
+      "ush,",
+      "ength "
+    ],
+    "the li": [
+      "fetheated!",
+      "fug ",
+      "ars,"
+    ],
+    "the lit": [
+      " up "
+    ],
+    "the litt": [
+      "ered ",
+      "s.",
+      "s "
+    ],
+    "the littl": [
+      "davey ",
+      "ers ",
+      " around "
+    ],
+    "the little": [
+      " mouse ",
+      " rabbit ",
+      " boy "
+    ],
+    "the little ": [
+      " in ",
+      " jason ",
+      " smiled "
+    ],
+    "the little f": [
+      "arewell.",
+      "ams ",
+      "ay!"
+    ],
+    "the little fo": [
+      "am ",
+      "ndly,",
+      "amy,"
+    ],
+    "the little fox": [
+      " was ",
+      " felt ",
+      " smiled,"
+    ],
+    "the little fox ": [
+      " quickly "
+    ],
+    "the little fox w": [
+      "ift ",
+      "seed ",
+      "icked "
+    ],
+    "the little fox we": [
+      "aving ",
+      "aved ",
+      "a,"
+    ],
+    "the little fox wen": [
+      "ched ",
+      "ged "
+    ],
+    "the little fox went": [
+      " back ",
+      " home,",
+      " for "
+    ],
+    "the little fox went ": [
+      " to "
+    ],
+    "the little fox went h": [
+      "uddling ",
+      "umbling ",
+      "uddled "
+    ],
+    "the little fox went ho": [
+      "vie ",
+      "ver ",
+      "ot "
+    ],
+    "the little fox went hom": [
+      "ting ",
+      "er ",
+      "ped "
+    ]
+  }
+}
