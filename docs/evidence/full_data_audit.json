@@ -1,0 +1,26 @@
+{
+  "tokenizer": "bpe",
+  "vocab_size": 8192,
+  "tokenizer_file": "tokenizer.json",
+  "eot_id": 0,
+  "sep": "<|endoftext|>",
+  "train_tokens": 114611024,
+  "val_tokens": 1065483,
+  "tokenizer_fit_scope": "complete_training_documents_only",
+  "train_documents": 518097,
+  "test_documents": 128,
+  "writing_documents": 64,
+  "dev_documents": 5304,
+  "legacy_boundary_documents_dropped": true,
+  "source_sha256": {
+    "train.bin": "182d9dfb7425c96a1a155f94689fd9c1d54ff1e988246985aa95a8536daebe92",
+    "val.bin": "625371fd1e3e3f5781b01871dd59c45baa8c9b96848f3ff1848ee5e356f8b90f",
+    "tokenizer.json": "78ebbf9cfb2a55d5fdf1b6f5c002dafcb65f99c4a804f381947c77bad77c2388"
+  },
+  "deduplication": {
+    "unique_training_documents": 498445,
+    "discarded_train_overlaps": 200,
+    "discarded_holdout_duplicates": 0,
+    "test_writing_dev_disjoint": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "selection": "minimum DEV BPB, not test BPB",
+  "pool": 114611024,
+  "seed": 1,
+  "steps": 10000,
+  "tokens_seen": 163840000,
+  "checkpoint": "pool114611024_seed1\\step_10000.pt",
+  "nll": 41030.53020477295,
+  "scored_tokens": 22766,
+  "stride": 128,
+  "bytes": 96634,
+  "characters": 96563,
+  "bpb": 0.612564340206043,
+  "bpc": 0.6130147411686749,
+  "dev_bpb": 0.5188784361678481
+}
