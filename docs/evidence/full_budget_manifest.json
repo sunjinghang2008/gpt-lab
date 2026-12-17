@@ -1,0 +1,53 @@
+{
+  "config": {
+    "model": {
+      "vocab_size": 8192,
+      "block_size": 256,
+      "n_layer": 8,
+      "n_head": 8,
+      "n_embd": 512,
+      "dropout": 0.0,
+      "bias": true,
+      "tie_weights": true,
+      "grad_checkpoint": false
+    },
+    "train": {
+      "batch_size": 64,
+      "grad_accum": 1,
+      "max_steps": 10000,
+      "lr": 0.0008,
+      "min_lr": 0.0008,
+      "warmup_steps": 200,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "dtype": "bfloat16",
+      "eval_interval": 250,
+      "eval_iters": 50,
+      "log_interval": 20,
+      "gpu_peak_tflops": 50.0
+    }
+  },
+  "pools": [
+    51000000,
+    114611024
+  ],
+  "endpoints": [
+    5000,
+    10000
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "train_sha256": "8302eeaa54c518998faba1a34eab530bb76b41b316b263d40be4fa370d92f78d",
+  "tokenizer_sha256": "2b79e012171ce66204aea5d19b858ad6ce7d4e2e0b93f0d158e95c019458d3c4",
+  "test_sha256": "ce4f1126656a3faac52200c363c48700a03949aaadf746ccb7a031ad3c1e4066",
+  "dev_sha256": "9cddbe1043bcc562279c2a1c93dc1615b1df100ba2b92ff620449d2466783bbd",
+  "source_sha256": {
+    "model.py": "147c6756eba426019c2a0c9a8ec64c2f558030dd9831b5a20c0cb6f7b67c6962",
+    "tools/full_budget.py": "35a12f74029958b4846b348aa29cbfab794d77d196789d148141e98048868d00",
+    "tools/evaluation.py": "c6f9429323156f9ae8bfd2fe36c6c16da870b77404ebf0d223b001c389a152c6"
+  },
+  "tokenizer_fit_scope": "complete_training_documents_only"
+}

@@ -1,3 +1,5 @@
+最新全规模结果见 [FULL_RESULTS.md](FULL_RESULTS.md)。下方保留早期试跑记录。
+
 # 2×2 真实训练试跑
 
 日期：2026-12-14；0.63M 参数 GPT，TinyStories 既有同一份 BPE token 数据，固定模型/优化器/恒定 LR，3 个 seed，12 次 CUDA 训练。
