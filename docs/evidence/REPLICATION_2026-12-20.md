@@ -12,3 +12,5 @@
 两轮均为较大数据池、较长训练预算的平均 BPB 最低。候选模型按 DEV BPB 选择。本轮整词候选独立菜单模拟完成率 22.1%，较同轮字符键盘提高 3.3 个百分点。下一阶段以写作任务完成率为主要评价指标。
 
 [前轮报告](FULL_RESULTS.md) · [EEG 与写作复跑对比](https://github.com/sunjinghang2008/eeg-lab/blob/main/docs/evidence/REPLICATION_2026-12-20.md)
+
+[第三轮写作专项实验结果](WRITING_ROUND_3.md)
