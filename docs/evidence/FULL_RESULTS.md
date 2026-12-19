@@ -14,3 +14,7 @@
 [校准与完整写作结果](https://github.com/sunjinghang2008/eeg-lab/blob/main/docs/evidence/FULL_RESULTS.md)。
 
 语料来源为 Eldan、Li 发布的 [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories)，许可为 [CDLA-Sharing 1.0](https://cdla.dev/sharing-1-0/)。
+
+## 本地复跑
+
+[2026-12-20 全量复跑与前轮对比](REPLICATION_2026-12-20.md)
